@@ -16,6 +16,7 @@ Hardware abstraction layer for the Pololu Zumo2040 robot (see <https://www.polol
 - [Interface Description](#interface-description)
 - [Requirements to your application](#requirements-to-your-application)
 - [Used Libraries](#used-libraries)
+- [Attribution](#attribution)
 - [Issues, Ideas And Bugs](#issues-ideas-and-bugs)
 - [License](#license)
 - [Contribution](#contribution)
@@ -31,9 +32,10 @@ Hardware abstraction layer for the Pololu Zumo2040 robot (see <https://www.polol
 ![Detail](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/BlueAndi/ZumoHALRP2040/refs/heads/main/doc/uml/HAL.plantuml)
 
 ## How to integrate the library?
-```
+
+```text
 lib_deps =
-    BlueAndi/ZumoHALRP2040 @ ~1.0.1
+    BlueAndi/ZumoHALRP2040 @ ~1.0.2
 ```
 
 ### Example
@@ -47,17 +49,22 @@ See [interface description of latest version](https://blueandi.github.io/ZumoHAL
 ## Requirements to your application
 
 - **REQ-1** The application shall use the Arduino framework.
-```
-framework = arduino
-```
+
+  ```text
+  framework = arduino
+  ```
+
 - **REQ-2** The application shall use the Raspberry Pi Platform by maxgerhardt.
-```
-platform = https://github.com/maxgerhardt/platform-raspberrypi.git
-```
+
+  ```text
+  platform = https://github.com/maxgerhardt/platform-raspberrypi.git
+  ```
+
 - **REQ-3** The application shall use the Earle Philhower Arduino Core.
-```
-board_build.core = earlephilhower
-```
+
+  ```text
+  board_build.core = earlephilhower
+  ```
 
 ## Used Libraries
 

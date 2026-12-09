@@ -638,13 +638,19 @@ char Zumo2040Buzzer::currentCharacter()
         return c;
     }
 
-    do
+    /* Skip all spaces. */
+    while (' ' == *m_buzzerSequence)
     {
-        c = *m_buzzerSequence;
-        /* Convert capital letters to lower case letters. */
-        if ('A' <= c && 'Z' >= c)
-            c += 'a' - 'A';
-    } while ((' ' == c) && m_buzzerSequence++);
+        m_buzzerSequence = m_buzzerSequence + 1;
+    }
+
+    c = *m_buzzerSequence;
+
+    /* Convert capital letters to lower case letters. */
+    if (('A' <= c) && ('Z' >= c))
+    {
+        c += 'a' - 'A';
+    }
 
     return c;
 }
@@ -659,7 +665,7 @@ uint32_t Zumo2040Buzzer::getNumber()
     {
         num *= DECIMAL_BASE;
         num += c - '0';
-        m_buzzerSequence++;
+        m_buzzerSequence = m_buzzerSequence + 1;
         c = currentCharacter();
     }
 
@@ -699,7 +705,7 @@ Zumo2040::ErrorCode Zumo2040Buzzer::nextNote()
     parse_character:
 
     c = currentCharacter();
-    m_buzzerSequence++;
+    m_buzzerSequence = m_buzzerSequence + 1;
 
     switch (c)
     {
@@ -737,13 +743,13 @@ Zumo2040::ErrorCode Zumo2040Buzzer::nextNote()
             if ('l' == c)
             {
                 m_staccato = Zumo2040::STACCATO_DISABLED;
-                m_buzzerSequence++;
+                m_buzzerSequence = m_buzzerSequence + 1;
             }
             else if ('s' == c)
             {
                 m_staccato = Zumo2040::STACCATO_ENABLED;
                 m_staccatoRestDuration = U_INTEGER_32_ZERO;
-                m_buzzerSequence++;
+                m_buzzerSequence = m_buzzerSequence + 1;
             }
             goto parse_character;
         /* Set the default octave. */
@@ -840,7 +846,7 @@ Zumo2040::ErrorCode Zumo2040Buzzer::nextNote()
     while (('+' == c) || ('#' == c))
     {
         /* Raise the next note by one semitone. */
-        m_buzzerSequence++;
+        m_buzzerSequence = m_buzzerSequence + 1;
 
         if (NOTE_D_SHARP_9 > note)
         {
@@ -853,7 +859,7 @@ Zumo2040::ErrorCode Zumo2040Buzzer::nextNote()
     while ('-' == c)
     {
         /* Lower the next note by one semitone. */
-        m_buzzerSequence++;
+        m_buzzerSequence = m_buzzerSequence + 1;
 
         if (U_INTEGER_8_ZERO < note)
         {
@@ -880,7 +886,7 @@ Zumo2040::ErrorCode Zumo2040Buzzer::nextNote()
     dot_add = tmp_duration / DIV_BY_2_I;
     while (currentCharacter() == '.')
     {
-        m_buzzerSequence++;
+        m_buzzerSequence = m_buzzerSequence + 1;
         tmp_duration += dot_add;
         dot_add /= DIV_BY_2_I;
     }
